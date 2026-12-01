@@ -285,7 +285,9 @@ examples/
 
 *interface* — `rafalmasiarek\Threat\Contracts\ScannerInterface` · [source](https://github.com/rafalmasiarek/php-threat-detector/blob/main/src/Contracts/ScannerInterface.php#L13)
 
-Interface ScannerInterface Represents a single-category scanner (e.g., XSS, SQLI). Implementations must be stateless and fast.
+Interface ScannerInterface
+
+Represents a single-category scanner (e.g., XSS, SQLI). Implementations must be stateless and fast.
 
 | Method | Visibility | Returns | Summary |
 |---|---|---|---|
@@ -334,7 +336,9 @@ Scan normalized input and return unique hit codes.
 
 *final class* — `rafalmasiarek\Threat\Core\ScoringPolicy` · [source](https://github.com/rafalmasiarek/php-threat-detector/blob/main/src/Core/ScoringPolicy.php#L12)
 
-Class ScoringPolicy Holds category weights and global threshold for suspicion decisions.
+Class ScoringPolicy
+
+Holds category weights and global threshold for suspicion decisions.
 
 | Property | Type | Visibility | Description |
 |---|---|---|---|
@@ -488,7 +492,9 @@ Get the active threshold.
 
 *final class* — `rafalmasiarek\Threat\Core\ThreatDetector` · [source](https://github.com/rafalmasiarek/php-threat-detector/blob/main/src/Core/ThreatDetector.php#L15)
 
-Class ThreatDetector Orchestrates scanners, normalization and weighted scoring.
+Class ThreatDetector
+
+Orchestrates scanners, normalization and weighted scoring.
 
 **Depends on:** [`ScoringPolicy`](#scoringpolicy)
 
@@ -611,7 +617,9 @@ Normalize a string by limited HTML-entity & URL decoding, whitespace collapse, a
 
 *final class* — `rafalmasiarek\Threat\Core\ThreatResult` · [source](https://github.com/rafalmasiarek/php-threat-detector/blob/main/src/Core/ThreatResult.php#L12)
 
-Class ThreatResult Immutable result of a scan operation.
+Class ThreatResult
+
+Immutable result of a scan operation.
 
 | Property | Type | Visibility | Description |
 |---|---|---|---|
@@ -666,7 +674,9 @@ Export the result to a well-typed array (handy for logs).
 
 *final class* — `rafalmasiarek\Threat\Core\Thresholds` · [source](https://github.com/rafalmasiarek/php-threat-detector/blob/main/src/Core/Thresholds.php#L12)
 
-Class Thresholds Predefined float thresholds for suspicion decisions.
+Class Thresholds
+
+Predefined float thresholds for suspicion decisions.
 
 | Method | Visibility | Returns | Summary |
 |---|---|---|---|
@@ -697,7 +707,11 @@ Resolve a string keyword into a float threshold.
 
 *final class* — `rafalmasiarek\Threat\Middleware\ThreatDetectMiddleware` · [source](https://github.com/rafalmasiarek/php-threat-detector/blob/main/src/Middleware/ThreatDetectMiddleware.php#L31)
 
-Class ThreatDetectMiddleware PSR-15 middleware that scans selected parts of the request and attaches a compact result as request attribute. Options: - threshold: 'LOW'|'MEDIUM'|'HIGH'|float (default: 'MEDIUM') - weights: array<string,float> per-category overrides - scan_query (bool) - scan_body (bool) - scan_headers (bool|array) true or list of header names - scan_cookies (bool) - attribute (string) request attribute name (default: 'threat.result') - set_header (bool) set 'X-Threat-Suspect: 1' when suspect (default: true)
+Class ThreatDetectMiddleware
+
+PSR-15 middleware that scans selected parts of the request and attaches a compact result as request attribute.
+
+Options: - threshold: 'LOW'|'MEDIUM'|'HIGH'|float (default: 'MEDIUM') - weights: array<string,float> per-category overrides - scan_query (bool) - scan_body (bool) - scan_headers (bool|array) true or list of header names - scan_cookies (bool) - attribute (string) request attribute name (default: 'threat.result') - set_header (bool) set 'X-Threat-Suspect: 1' when suspect (default: true)
 
 implements `MiddlewareInterface`
 
@@ -797,7 +811,9 @@ Merge hit maps (category => codes[]) in-place.
 
 *final class* — `rafalmasiarek\Threat\Scanner\CmdInjectionScanner` · [source](https://github.com/rafalmasiarek/php-threat-detector/blob/main/src/Scanner/CmdInjectionScanner.php#L14)
 
-Class CmdInjectionScanner Detects shell/command injection indicators.
+Class CmdInjectionScanner
+
+Detects shell/command injection indicators.
 
 implements [`ScannerInterface`](#scannerinterface)
 
@@ -844,7 +860,9 @@ public function scan(string $normalized): array
 
 *final class* — `rafalmasiarek\Threat\Scanner\CrlfScanner` · [source](https://github.com/rafalmasiarek/php-threat-detector/blob/main/src/Scanner/CrlfScanner.php#L14)
 
-Class CrlfScanner Detects CRLF/header injection attempts.
+Class CrlfScanner
+
+Detects CRLF/header injection attempts.
 
 implements [`ScannerInterface`](#scannerinterface)
 
@@ -891,7 +909,9 @@ public function scan(string $normalized): array
 
 *final class* — `rafalmasiarek\Threat\Scanner\LdapScanner` · [source](https://github.com/rafalmasiarek/php-threat-detector/blob/main/src/Scanner/LdapScanner.php#L14)
 
-Class LdapScanner Detects LDAP filter injection artifacts.
+Class LdapScanner
+
+Detects LDAP filter injection artifacts.
 
 implements [`ScannerInterface`](#scannerinterface)
 
@@ -938,7 +958,9 @@ public function scan(string $normalized): array
 
 *final class* — `rafalmasiarek\Threat\Scanner\NoSqlScanner` · [source](https://github.com/rafalmasiarek/php-threat-detector/blob/main/src/Scanner/NoSqlScanner.php#L14)
 
-Class NoSqlScanner Detects Mongo-like operator usage in input.
+Class NoSqlScanner
+
+Detects Mongo-like operator usage in input.
 
 implements [`ScannerInterface`](#scannerinterface)
 
@@ -985,7 +1007,9 @@ public function scan(string $normalized): array
 
 *final class* — `rafalmasiarek\Threat\Scanner\PathTraversalScanner` · [source](https://github.com/rafalmasiarek/php-threat-detector/blob/main/src/Scanner/PathTraversalScanner.php#L14)
 
-Class PathTraversalScanner Detects path traversal and file wrapper indicators.
+Class PathTraversalScanner
+
+Detects path traversal and file wrapper indicators.
 
 implements [`ScannerInterface`](#scannerinterface)
 
@@ -1032,7 +1056,9 @@ public function scan(string $normalized): array
 
 *final class* — `rafalmasiarek\Threat\Scanner\SerializationScanner` · [source](https://github.com/rafalmasiarek/php-threat-detector/blob/main/src/Scanner/SerializationScanner.php#L14)
 
-Class SerializationScanner Detects PHP serialization patterns.
+Class SerializationScanner
+
+Detects PHP serialization patterns.
 
 implements [`ScannerInterface`](#scannerinterface)
 
@@ -1079,7 +1105,9 @@ public function scan(string $normalized): array
 
 *final class* — `rafalmasiarek\Threat\Scanner\SqliScanner` · [source](https://github.com/rafalmasiarek/php-threat-detector/blob/main/src/Scanner/SqliScanner.php#L14)
 
-Class SqliScanner Detects common SQL injection patterns.
+Class SqliScanner
+
+Detects common SQL injection patterns.
 
 implements [`ScannerInterface`](#scannerinterface)
 
@@ -1126,7 +1154,9 @@ public function scan(string $normalized): array
 
 *final class* — `rafalmasiarek\Threat\Scanner\SsrfScanner` · [source](https://github.com/rafalmasiarek/php-threat-detector/blob/main/src/Scanner/SsrfScanner.php#L14)
 
-Class SsrfScanner Detects SSRF indicators (localhost, RFC1918 networks).
+Class SsrfScanner
+
+Detects SSRF indicators (localhost, RFC1918 networks).
 
 implements [`ScannerInterface`](#scannerinterface)
 
@@ -1173,7 +1203,9 @@ public function scan(string $normalized): array
 
 *final class* — `rafalmasiarek\Threat\Scanner\XssScanner` · [source](https://github.com/rafalmasiarek/php-threat-detector/blob/main/src/Scanner/XssScanner.php#L14)
 
-Class XssScanner Detects common indicators of Cross-Site Scripting (XSS).
+Class XssScanner
+
+Detects common indicators of Cross-Site Scripting (XSS).
 
 implements [`ScannerInterface`](#scannerinterface)
 
@@ -1220,7 +1252,9 @@ public function scan(string $normalized): array
 
 *final class* — `rafalmasiarek\Threat\Scanner\XxeScanner` · [source](https://github.com/rafalmasiarek/php-threat-detector/blob/main/src/Scanner/XxeScanner.php#L14)
 
-Class XxeScanner Detects XML External Entity (XXE) indicators.
+Class XxeScanner
+
+Detects XML External Entity (XXE) indicators.
 
 implements [`ScannerInterface`](#scannerinterface)
 
